@@ -142,7 +142,7 @@ public abstract class UserBase {
 ```
 
 ## RemoteUser.java (generated)
-```
+```java
 public class RemoteUser {
 
 	protected User requester;
@@ -165,3 +165,10 @@ public class RemoteUser {
 	
 }
 ```
+
+# Shortcomings
+- A malicious user can flood the message broker with requests for the posts of a user, pretending to be one of their friends (which is possible since the public keys of all users are known). Although the malicious user cannot decrypt the responses, this can inundate the user's device and delay responses to legitimate requests (a form of DoS).
+  - To avoid this we could add username/password authentication to the system at the level of the message broker
+- All request/response messages having to go through the message broker can be quite demanding resource-wise for the broker (we wish to keep the load to the broker as low as possible)
+  - The broker can be just used as a directory of IP addresses (?) for data-vault-hosting devices and communication can then happen through sockets (?) in a peer-to-peer manner
+- None of these issues invalidate the model-based development process; we just need to generate more complex code in UserBase and RemoteUser.
