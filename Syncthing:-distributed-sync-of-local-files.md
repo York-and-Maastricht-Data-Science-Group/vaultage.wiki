@@ -32,7 +32,7 @@ Although it might be possible to configure special folders to be shared between 
 
 ### Encrypt data locally
 
-Syncthing allows to securely transmit data between devices - but it does not encrypt data in local disks. If that functionality is required (and I think for the purposes of Fairnet it probably is), then another third party tool should be used in conjunction with Syncthing. This tool should be able to provide vaults that contain user's personal data, and access to these vaults should be controlled, e.g. user login into its vault. [Cryptomator](https://cryptomator.org/) is an example of a multi-platform tool for that.
+Syncthing allows to securely transmit data between devices - but it does not encrypt data in local disks. If that functionality is required (and I think for the purposes of Fairnet it probably is), then another third party tool should be used in conjunction with Syncthing. This tool should be able to provide vaults that contain user's personal data, and access to these vaults should be controlled, e.g. user login into its vault. [Cryptomator](https://cryptomator.org/) is an example of a multi-platform tool for that (update: it has a [wiki](https://github.com/alfayohannis/rdbd/wiki/Cryptomator:-encrypted-local-vaults) entry now!).
 
 ## What Syncthing could be good for in Fairnet
 
