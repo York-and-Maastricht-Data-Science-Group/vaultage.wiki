@@ -172,3 +172,7 @@ public class RemoteUser {
 - All request/response messages having to go through the message broker can be quite demanding resource-wise for the broker (we wish to keep the load to the broker as low as possible)
   - The broker can be just used as a directory of IP addresses (?) for data-vault-hosting devices and communication can then happen through sockets (?) in a peer-to-peer manner
 - None of these issues invalidate the model-based development process; we just need to generate more complex code in UserBase and RemoteUser.
+
+# Verifying requests and responses
+- Alice receives a request R1 from Bob. To verify that R1 comes from Bob, Alice can send Bob a message to confirm that R1 originates from him. Only when Bob responds affirmatively (see below on how we can ensure the authenticity of responses) will Alice consider the original request.
+- Alice makes a request R1 to Bob and a few moments later she receives a response R2 from Bob. To ensure that R2 originates from Bob, in the request message Alice can include a random request ID R1ID (which will be encrypted with the rest of the message), which Bob will need to include in his response.
