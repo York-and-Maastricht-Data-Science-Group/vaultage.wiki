@@ -7,15 +7,27 @@ The development process would start by defining a model of our application using
 ```java
 package fairnet;
 
+// Annotation indicating the vault entity in the model
+@datavault
 class User {
+	// The contents of the vault
 	attr String name;
-	val User[*] friends;
+	val Friend[*] friends;
 	val Post[*] posts;
 
-	// The services offered by the user
+	// The services offered by the each vault node
 	op addFriend() : Boolean; // We don't need to model user2
+	@public // might be cached to improve performance
 	op getPosts() : Post[*] // Sends posts without bodies
 	op getPost(String id) : Post // Sends the full post
+}
+
+// Other classes represent data structures (no services/ops allowed)
+
+class Friend {
+	attr String id;
+	attr String name;
+	attr String publicKey;
 }
 
 class Post {
@@ -52,7 +64,7 @@ RemoteUser remoteUser = new RemoteUser(fairnet, "user2-public-key", user1);
 user1.setAddFriendResponseHandler(new AddFriendResponseHandler() {
 	public void run(User me, RemoteUser other, boolean result) {
 		// Runs when user2 has responded to user1's friend request (positively or negatively)
-		if (result == true) { // Positive response, we can now get the other user's posts
+		if (result == true) {  // Positive response, we can now get the other user's posts
 			other.getPosts();
 		}
 	}
@@ -76,7 +88,9 @@ public class User extends UserBase { // UserBase is generated
 	@Override
 	public boolean addFriend(User requester) throws Exception {
 		if (requester.getName().equals("Tom")) {
-			friends.add(requester);
+			friends.add(new Friend(requester.getId(),
+					requester.getName(),
+					requester.getPublicKey()));
 			return true;
 		}
 		else {
@@ -104,7 +118,7 @@ public class User extends UserBase { // UserBase is generated
 	}
 
 	public void isFriend(User other) {
-		return friends.exists(f|f.id == other.id); 
+		return friends.exists(f|f.id == other.id);
 	}
 
 }
@@ -113,7 +127,7 @@ public class User extends UserBase { // UserBase is generated
 ## UserBase.java (generated)
 ```java
 public abstract class UserBase {
-	
+
 	// + setters and getters
 	protected AddFriendResponseHandler addFriendResponseHandler;
 	protected GetPostsResponseHandler getPostsResponseHandler;
@@ -131,10 +145,10 @@ public abstract class UserBase {
 		// private key and call the respective response handler (e.g. addFriendResponseHandler)
 	}
 
-	// These are left abstract for the developer to fill in with 
+	// These are left abstract for the developer to fill in with
 	// behaviour in a subclass (i.e. User.java above)
-	public abstract void addFriend(User requester) throws Exception;
-	public abstract Post getPosts(User requester) throws Exception;
+	public abstract boolean addFriend(User requester) throws Exception;
+	public abstract List<Post> getPosts() throws Exception;
 	public abstract Post getPost(User requester, String id) throws Exception;
 
 }
@@ -162,7 +176,7 @@ public class RemoteUser {
 	public void getPost() {
 		// ... as above
 	}
-	
+
 }
 ```
 
@@ -175,4 +189,4 @@ public class RemoteUser {
 
 # Verifying requests and responses
 - Alice receives a request R1 from Bob. To verify that R1 comes from Bob, Alice can send Bob a message to confirm that R1 originates from him. Only when Bob responds affirmatively (see below on how we can ensure the authenticity of responses) will Alice consider the original request.
-- Alice makes a request R1 to Bob and a few moments later she receives a response R2 from Bob. To ensure that R2 originates from Bob, in the request message Alice can include a random request ID R1ID (which will be encrypted with the rest of the message), which Bob will need to include in his response.
+- Alice makes a request R1 to Bob and a few moments later she receives a response R2 from Bob. To ensure that R2 originates from Bob, in the request message Alice can include a random request ID R1ID (which will be encrypted with the rest of the message), which Bob will need to include in his response. Another possible option is that Bob first encrypts R2 with his own private key, before encrypting it with Alice's public key. That way, Alice would know that Bob created the message, as (ideally) he is the only owner of his private key.
