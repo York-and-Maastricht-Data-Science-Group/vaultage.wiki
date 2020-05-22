@@ -100,8 +100,7 @@ public class User extends UserBase { // UserBase is generated
 
 	@Override
 	public List<Post> getPosts() throws Exception {
-		if (isFriend(requester)) return posts;
-		else throw new PermissionDeniedException();
+		return posts;
 	}
 
 	@Override
