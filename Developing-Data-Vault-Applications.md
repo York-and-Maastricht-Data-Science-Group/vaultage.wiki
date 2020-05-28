@@ -172,7 +172,7 @@ public class RemoteUser {
 		// ... as above
 	}
 
-	public void getPost() {
+	public void getPost(String id) {
 		// ... as above
 	}
 
