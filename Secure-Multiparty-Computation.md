@@ -1,1 +1,0 @@
-https://cs.stanford.edu/people/eroberts/courses/soco/projects/2004-05/cryptography/smc.html
