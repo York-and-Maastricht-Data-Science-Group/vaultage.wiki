@@ -28,4 +28,4 @@ I found not many mature P2P libraries for Java. **JXSE/JXTA** has been **abandon
 
 ## Conclusions
 
-First, implementing a solution using Java socket is the simplest one. Let's see if we could use ActiveMQ as the third-party server for hole punching. Also, TomP2P supports to direct messaging is also important to be explored. 
+First, implementing a solution using Java socket is the simplest one. Let's see if we could use ActiveMQ as the third-party server for hole punching. Also, TomP2P's support to direct messaging is also important to be explored. 
