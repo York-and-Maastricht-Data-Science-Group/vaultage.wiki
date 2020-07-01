@@ -1,6 +1,6 @@
-# Direct Communication between Vaultages
+# Direct Communication between Vaults
 
-There are several options to implement direct communication between Vaultages in Java:
+There are several options to implement direct communication between Vaults in Java:
 
 1. Java Socket
    1. Java Socket (https://docs.oracle.com/javase/tutorial/networking/sockets/index.html)
@@ -12,11 +12,11 @@ There are several options to implement direct communication between Vaultages in
 
 ## Java Socket
 
-The simplest implementation is to use Java socket. Both communicating vaultages can act as a server and client. This approach can be implemented directly in a local network. However, the challenge is when we want to make it work over the internet. Some extra efforts need be done to configure networks (NAT, port forwarding, routing, firewall, etc.) particularly in the case where both vaultages are in different (private) networks. 
+The simplest implementation is to use Java socket. Both communicating Vaults can act as a server and client. This approach can be implemented directly in a local network. However, the challenge is when we want to make it work over the internet. Some extra efforts need be done to configure networks (NAT, port forwarding, routing, firewall, etc.) particularly in the case where both Vaults are in different (private) networks. 
 
-Apache MINA is a network application framework which helps users develop high performance and high scalability network applications easily. We could use this advance framework to the approach mentioned above (vaultages act as a server and client) but still efforts to configure networks still need to be done.
+Apache MINA is a network application framework which helps users develop high performance and high scalability network applications easily. We could use this advance framework to the approach mentioned above (Vaults act as a server and client) but still efforts to configure networks still need to be done.
 
-We could also use **[Hole punching](https://en.wikipedia.org/wiki/Hole_punching_(networking))** technique to establish connections between these vaultages, which mean each client connects to an unrestricted third-party server (can ActiveMQ do this?) that temporarily stores external and internal address and port information for each vaultage. 
+We could also use **[Hole punching](https://en.wikipedia.org/wiki/Hole_punching_(networking))** technique to establish connections between these Vaults, which mean each client connects to an unrestricted third-party server (can ActiveMQ do this?) that temporarily stores external and internal address and port information for each Vault. 
 
 ## Peer-to-peer (P2P) 
 
