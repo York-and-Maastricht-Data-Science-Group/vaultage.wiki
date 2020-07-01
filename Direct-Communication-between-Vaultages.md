@@ -16,7 +16,7 @@ The simplest implementation is to use Java socket. Both communicating vaultages 
 
 Apache MINA is a network application framework which helps users develop high performance and high scalability network applications easily. We could use this advance framework to the approach mentioned above (vaultages act as a server and client) but still efforts to configure networks still need to be done.
 
-We could also use *[Hole punching](https://en.wikipedia.org/wiki/Hole_punching_(networking))* technique to establish connections between these vaultages, which mean each client connects to an unrestricted third-party server (can ActiveMQ do this?) that temporarily stores external and internal address and port information for each vaultage. 
+We could also use **[Hole punching](https://en.wikipedia.org/wiki/Hole_punching_(networking))** technique to establish connections between these vaultages, which mean each client connects to an unrestricted third-party server (can ActiveMQ do this?) that temporarily stores external and internal address and port information for each vaultage. 
 
 ## Peer-to-peer (P2P) 
 
