@@ -29,6 +29,8 @@ I have to make two main changes to accommodate communication between vaults of d
 
 2.    We can use blockchain technology to protect transactions, such as the transactions mentioned above. For example, the quantities of items should be protected from tampering. Hyperledger Fabrics [5] can be a good solution for this case since it is designed for the business context [6].
 
+3.	In the current implementation, we develop different types of vaults in the same project. There could be a condition where the different types of vaults are developed separately in different projects by different teams or organisations. How do we address this? One solution is to export a versioned Jar file that contains the interface of a vault. Other teams can use it to integrate the vault into their projects. In consequence, should the Vaultage message also contain the type/class of the sender vault? It helps to determine the class/type of the sender.
+
 **References**
 
 1.    https://github.com/York-and-Maastricht-Data-Science-Group/vaultage/blob/4a449f85d568e248e67ca6b0f3ad1517705b4500/org.vaultage.demo.vcommerce/model/vcommerce.emf#L1-L133
