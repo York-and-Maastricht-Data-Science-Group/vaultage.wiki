@@ -7,6 +7,8 @@ I create a new demo in the context of e-commerce (I call it V-Commerce) [1], whe
 3.    Warehouse: ***getItemQuantity***, ***receiveGoods***, ***issueGoods***, ***getOutboundAddress***.
 4.    Courier: ***deliverGoods***, ***trackDelivery***.
 
+![VCommerce Sequence Diagram](https://github.com/York-and-Maastricht-Data-Science-Group/vaultage/blob/master/images/vcommerece.svg)
+
 In this demo's context, the Warehouse is run by another company independent from the Shop. The Shop decided to do so since it doesn't have enough resources to manage its own inventory. So it outsourced its inventory to an inventory company.  So the scenario of the demo runs as follow. 
 
 The Shop issues a goods receipt order to the Warehouse indicating that goods are arriving and it should prepare to receive the goods. This is done by calling the ***receiveGoods*** service. When the goods are received by the Warehouse, their quantities are automatically increased. The ***receiveGoods*** returns a *GoodReceiptConfirmation* telling the Shop what and how many items are actually received. 
